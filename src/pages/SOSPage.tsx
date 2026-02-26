@@ -1,11 +1,12 @@
 import { Phone, MapPin, AlertTriangle } from "lucide-react";
 
+// Numéros d'urgence au Sénégal
 const emergencyNumbers = [
-  { number: "15", label: "SAMU", desc: "Urgences médicales" },
   { number: "18", label: "Pompiers", desc: "Incendie et secours" },
   { number: "17", label: "Police", desc: "Police secours" },
-  { number: "112", label: "Urgences EU", desc: "Numéro européen" },
-  { number: "114", label: "SMS Urgences", desc: "Personnes sourdes/malentendantes" },
+  { number: "15", label: "SAMU", desc: "Urgences médicales" },
+  { number: "8000", label: "Ambulance", desc: "Service d'ambulance rapide" },
+  { number: "117", label: "Gendarmerie", desc: "Gendarmerie nationale" },
 ];
 
 const SOSPage = () => {
@@ -20,12 +21,12 @@ const SOSPage = () => {
 
       {/* Main SOS */}
       <button
-        onClick={() => handleCall("112")}
+        onClick={() => handleCall("17")}
         className="w-full py-6 rounded-2xl bg-sos text-sos-foreground flex flex-col items-center justify-center gap-2 shadow-xl mb-6 sos-pulse"
       >
         <Phone className="w-10 h-10" />
-        <span className="text-3xl font-black">112</span>
-        <span className="text-sm font-medium opacity-90">Appel d'urgence européen</span>
+        <span className="text-3xl font-black">17</span>
+        <span className="text-sm font-medium opacity-90">Police</span>
       </button>
 
       {/* Number list */}

@@ -17,7 +17,7 @@ const guidesData: Record<string, GuideData> = {
       "Appuyez fortement sur la plaie avec un tissu propre",
       "Maintenez la pression sans relâcher",
       "Si le sang traverse, ajoutez un autre tissu par-dessus",
-      "Appelez les secours (15 ou 112)",
+      "Appelez les secours (15 ou 18)",
       "Surveillez l'état de conscience"
     ],
     errors: ["Ne retirez pas le tissu imbibé de sang", "Ne faites pas de garrot sans formation", "Ne donnez pas à boire"]
@@ -39,7 +39,7 @@ const guidesData: Record<string, GuideData> = {
     symptoms: ["La personne ne répond pas", "Elle ne respire pas ou respire anormalement", "Absence de pouls"],
     steps: [
       "Vérifiez la conscience : secouez légèrement et parlez fort",
-      "Appelez le 15 ou le 112 immédiatement",
+      "Appelez le 15 ou le 18 immédiatement",
       "Placez la victime sur le dos sur une surface dure",
       "Commencez le massage cardiaque : 30 compressions thoraciques",
       "Alternez avec 2 insufflations si vous êtes formé",
@@ -95,7 +95,7 @@ const guidesData: Record<string, GuideData> = {
       "Si inefficace : 5 compressions abdominales (manœuvre de Heimlich)",
       "Alternez tapes dans le dos et compressions",
       "Si la personne perd connaissance : allongez-la et commencez la RCP",
-      "Appelez le 15 ou 112"
+      "Appelez le 15 ou 18"
     ],
     errors: ["Ne donnez pas à boire", "Ne mettez pas les doigts dans la bouche", "N'attendez pas si la toux est inefficace"]
   },

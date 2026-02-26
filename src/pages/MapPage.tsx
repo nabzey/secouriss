@@ -20,19 +20,23 @@ const MapPage = () => {
   const [loading, setLoading] = useState(true);
   const [mapReady, setMapReady] = useState(false);
 
-  const defaultCenter: [number, number] = [48.8566, 2.3522];
+  // Coordonnées de Dakar comme position par défaut
+  const defaultCenter: [number, number] = [14.6937, -17.4441];
 
+  // Exemples d'adresses de centres de santé à Dakar
   const getPlaces = (lat: number, lng: number): Place[] => [
-    { name: "Hôpital Central", type: "Urgences 24h", distance: "1.2 km", lat: lat + 0.008, lng: lng + 0.005 },
-    { name: "Clinique Saint-Jean", type: "Clinique privée", distance: "2.5 km", lat: lat - 0.012, lng: lng + 0.015 },
-    { name: "Centre Médical Nord", type: "Centre de soins", distance: "3.8 km", lat: lat + 0.02, lng: lng - 0.01 },
-    { name: "Pharmacie de Garde", type: "Pharmacie", distance: "0.5 km", lat: lat + 0.003, lng: lng - 0.002 },
+    { name: "Hôpital Principal de Dakar (HPD)", type: "Urgences 24h", distance: "1.5 km", lat: 14.7137, lng: -17.4341 },
+    { name: "Clinique Cheikh Anta Diop", type: "Clinique privée", distance: "2.3 km", lat: 14.6837, lng: -17.4541 },
+    { name: "Centre Médical de Fann", type: "Centre de soins", distance: "3.2 km", lat: 14.7037, lng: -17.4241 },
+    { name: "Pharmacie de Garde de Pikine", type: "Pharmacie 24h", distance: "0.8 km", lat: 14.6987, lng: -17.4491 },
+    { name: "Hôpital de Pikine", type: "Urgences 24h", distance: "4.1 km", lat: 14.6737, lng: -17.4641 },
+    { name: "Clinique du Plateau", type: "Clinique privée", distance: "1.8 km", lat: 14.6987, lng: -17.4391 },
   ];
 
   const center = userPos || defaultCenter;
   const places = getPlaces(center[0], center[1]);
 
-  // Geolocation
+  // Geolocation - Tentative de récupération de la position exacte du téléphone
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -40,8 +44,15 @@ const MapPage = () => {
           setUserPos([pos.coords.latitude, pos.coords.longitude]);
           setLoading(false);
         },
-        () => setLoading(false),
-        { enableHighAccuracy: true, timeout: 10000 }
+        (error) => {
+          console.error("Erreur de géolocalisation:", error);
+          setLoading(false);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0
+        }
       );
     } else {
       setLoading(false);
